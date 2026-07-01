@@ -6,18 +6,20 @@ import {
   TextInput,
   TouchableOpacity,
   Image,
-  ScrollView
+  ScrollView,
+  Alert,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+
 
 
 export default function Principal() {
   const navigation = useNavigation();
 
-  const [cpf, setCpf] = useState('');
-  const [email, setEmail] = useState('');
-  const [senha, setSenha] = useState('');
-  const [nome, setNome] = useState('');
+  const [cpf_usuario, setCpf] = useState('');
+  const [email_usuario, setEmail] = useState('');
+  const [senha_usuario, setSenha] = useState('');
+  const [nome_usuario, setNome] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
   const [abaAtiva, setAbaAtiva] = useState('login');
 
@@ -36,46 +38,61 @@ export default function Principal() {
   };
 
   const handleCadastro = async () => {
-  
-    if (cpf === "" || email === "" || nome === "" || senha === "" || confirmarSenha === "") {
-      alert("Erro ao Salvar", "Preencha os Campos Obrigatórios!");
+    const cpf = (cpf_usuario || '').trim();
+    const email = (email_usuario || '').trim();
+    const nome = (nome_usuario || '').trim();
+    const senha = (senha_usuario || '').trim();
+    const confirmar = (confirmarSenha || '').trim();
+
+    if (!cpf || !email || !nome || !senha || !confirmar) {
+      Alert.alert('Erro ao Salvar', 'Preencha os campos obrigatórios.');
       return;
     }
 
-   
-    if (senha !== confirmarSenha) {
-      alert("Erro", "As senhas não coincidem!");
+    if (senha !== confirmar) {
+      Alert.alert('Erro', 'As senhas não coincidem.');
+      return;
+    }
+
+    const cpfDigits = cpf_usuario.replace(/\D/g, '');
+    if (cpfDigits.length < 11) {
+      Alert.alert('Erro', 'CPF inválido. Insira pelo menos 11 dígitos.');
+      return;
+    }
+
+    if (senha_usuario.length < 6) {
+      Alert.alert('Erro', 'Senha muito curta (mínimo 6 caracteres).');
       return;
     }
 
     try {
       const obj = {
-        cpf: cpf,
-        email: email,
-        nome: nome,
-        senha: senha,
+        cpf_usuario: cpfDigits,
+        email_usuario: email_usuario,
+        nome_usuario: nome_usuario,
+        senha_usuario: senha_usuario,
       };
 
-      const res = await api.post('PAM/TCC/salvar.php', obj);
+      const res = await api.post('/salvar.php', obj);
 
-      if (res.data.sucesso === false) {
-        alert("Erro ao Salvar", res.data.mensagem);
+      if (res?.data?.sucesso === false) {
+        const msg = res.data.mensagem || 'Não foi possível salvar.';
+        Alert.alert('Erro ao Salvar', msg);
         return;
       }
 
-      alert("Sucesso", "Cadastro realizado com sucesso!");
-      
-      // Limpar campos após cadastro
+      Alert.alert('Sucesso', 'Cadastro realizado com sucesso!');
+
       setCpf('');
       setEmail('');
       setNome('');
       setSenha('');
       setConfirmarSenha('');
-      
-      console.log("Dados do cadastro:", obj);
-      
+
+      console.log('Dados do cadastro:', obj, 'Resposta:', res?.data);
     } catch (error) {
-      alert("Ops", "Alguma coisa deu errado, tente novamente.");
+      console.log('Erro ao salvar:', error);
+      Alert.alert('Ops', 'Alguma coisa deu errado, tente novamente.');
     }
   };
 
@@ -123,18 +140,28 @@ export default function Principal() {
               <Text style={styles.label}>Email</Text>
               <TextInput
                 placeholder="Digite seu email"
-                value={email}
+                value={email_usuario}
                 onChangeText={setEmail}
                 style={styles.input}
+                nativeID="loginEmail"
+                testID="loginEmail"
+                accessibilityLabel="loginEmail"
+                autoComplete="email"
+                textContentType="emailAddress"
               />
 
               <Text style={styles.label}>Senha</Text>
               <TextInput
                 placeholder="Digite a senha"
-                value={senha}
+                value={senha_usuario}
                 onChangeText={setSenha}
                 secureTextEntry
                 style={styles.input}
+                nativeID="loginSenha"
+                testID="loginSenha"
+                accessibilityLabel="loginSenha"
+                autoComplete="password"
+                textContentType="password"
               />
 
               <TouchableOpacity 
@@ -167,37 +194,56 @@ export default function Principal() {
               <Text style={styles.label}>CPF</Text>
               <TextInput
                 placeholder="Digite seu CPF"
-                value={cpf}
+                value={cpf_usuario}
                 onChangeText={setCpf}
                 keyboardType="numeric"
                 style={styles.input}
+                nativeID="signupCpf"
+                testID="signupCpf"
+                accessibilityLabel="signupCpf"
+                autoComplete="off"
               />
 
               <Text style={styles.label}>Email</Text>
               <TextInput
                 placeholder="Digite seu email"
-                value={email}
+                value={email_usuario}
                 onChangeText={setEmail}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 style={styles.input}
+                nativeID="signupEmail"
+                testID="signupEmail"
+                accessibilityLabel="signupEmail"
+                autoComplete="email"
+                textContentType="emailAddress"
               />
 
               <Text style={styles.label}>Nome</Text>
               <TextInput
                 placeholder="Digite seu nome"
-                value={nome}
+                value={nome_usuario}
                 onChangeText={setNome}
                 style={styles.input}
+                nativeID="signupNome"
+                testID="signupNome"
+                accessibilityLabel="signupNome"
+                autoComplete="name"
+                textContentType="name"
               />
 
               <Text style={styles.label}>Senha</Text>
               <TextInput
                 placeholder="Digite a senha"
-                value={senha}
+                value={senha_usuario}
                 onChangeText={setSenha}
                 secureTextEntry
                 style={styles.input}
+                nativeID="signupSenha"
+                testID="signupSenha"
+                accessibilityLabel="signupSenha"
+                autoComplete="password"
+                textContentType="password"
               />
 
               <Text style={styles.label}>Confirmar Senha</Text>
@@ -207,6 +253,11 @@ export default function Principal() {
                 onChangeText={setConfirmarSenha}
                 secureTextEntry
                 style={styles.input}
+                nativeID="signupConfirmarSenha"
+                testID="signupConfirmarSenha"
+                accessibilityLabel="signupConfirmarSenha"
+                autoComplete="password"
+                textContentType="password"
               />
 
               <TouchableOpacity 

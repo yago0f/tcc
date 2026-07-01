@@ -22,11 +22,11 @@ function Tabs() {
         tabBarIcon: ({ focused }) => {
           let iconName;
 
-          if (route.name === 'Tela1') {
+          if (route.name === 'Conexões') {
             iconName = focused ? 'bluetooth' : 'bluetooth-outline';
-          } else if (route.name === 'Tela2') {
+          } else if (route.name === 'Perfil') {
             iconName = focused ? 'person' : 'person-outline';
-          } else if (route.name === 'Tela3') {
+          } else if (route.name === 'Configurações') {
             iconName = focused ? 'cog' : 'cog-outline';
           } 
 
@@ -40,9 +40,9 @@ function Tabs() {
         },
       })}
     >
-      <Tab.Screen name="Tela1" component={Tela1} />
-      <Tab.Screen name="Tela2" component={Tela2} />
-      <Tab.Screen name="Tela3" component={Tela3} />
+      <Tab.Screen name="Conexões" component={Tela1} />
+      <Tab.Screen name="Perfil" component={Tela2} />
+      <Tab.Screen name="Configurações" component={Tela3} />
     
     </Tab.Navigator>
   );

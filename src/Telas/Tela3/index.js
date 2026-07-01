@@ -262,14 +262,12 @@ export default function Configuracoes({ navigation }) {
 
         <View style={styles.profileCard}>
           <Image
-            source={require('../../../assets/louisss.jpeg')}
+            source={require('../../../assets/icone.png')}
             style={styles.avatar}
           />
           <View>
-            <Text style={styles.name}>{t.editarNome}</Text>
-            <Text style={styles.email}>{t.editarEmail}</Text>
-            <Text style={styles.foto}>{t.alterarFoto}</Text>
-            <Text style={styles.email}>{t.editarEmail}</Text>
+            <Text style={styles.name}>Luiz Augusto</Text>
+            <Text style={styles.email}>louisguto@gmail.com</Text>
             <View style={styles.idBox}>
               <Text style={styles.idText}>{t.idUsuario}</Text>
             </View>
@@ -300,41 +298,55 @@ export default function Configuracoes({ navigation }) {
         <Text style={styles.headerTitle}>{t.contaTitulo}</Text>
         <View style={{ width: 40 }} />
       </View>
-      <View style={styles.telaContent}>
+      <ScrollView style={styles.telaContent}>
+        {/* Card do perfil */}
         <View style={styles.profileCard}>
           <Image
-            source={require('../../../assets/louisss.jpeg')}
+            source={require('../../../assets/icone.png')}
             style={styles.avatarGrande}
           />
-          <Text style={styles.name}>Luiz Augusto</Text>
-          <Text style={styles.email}>louisguto@gmail.com</Text>
-          <View style={styles.idBox}>
-            <Text style={styles.idText}>{t.idUsuario}</Text>
+          <View style={styles.profileInfo}>
+            <Text style={styles.name}>Luiz Augusto</Text>
+            <Text style={styles.email}>louisguto@gmail.com</Text>
+            <View style={styles.idBox}>
+              <Text style={styles.idText}>{t.idUsuario}</Text>
+            </View>
           </View>
         </View>
-        <View style={styles.infoItem}>
-          <Icon name="phone" size={24} color={cores.destaque} />
+
+        {/* Opções da conta */}
+        <TouchableOpacity style={styles.infoItem} onPress={() => Alert.alert('Editar Nome', 'Função em desenvolvimento')}>
+          <Icon name="person-outline" size={24} color={cores.destaque} />
           <Text style={styles.infoText}>{t.editarNomeItem}</Text>
-        </View>
-        <View style={styles.infoItem}>
-          <Icon name="calendar-today" size={24} color={cores.destaque} />
+          <Icon name="chevron-right" size={24} color={cores.textoSecundario} style={styles.chevronIcon} />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.infoItem} onPress={() => Alert.alert('Editar Email', 'Função em desenvolvimento')}>
+          <Icon name="email-outline" size={24} color={cores.destaque} />
           <Text style={styles.infoText}>{t.editarEmailItem}</Text>
-        </View>
-        <View style={styles.infoItem}>
-          <Icon name="calendar-today" size={24} color={cores.destaque} />
+          <Icon name="chevron-right" size={24} color={cores.textoSecundario} style={styles.chevronIcon} />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.infoItem} onPress={() => Alert.alert('Alterar Foto', 'Função em desenvolvimento')}>
+          <Icon name="photo-camera" size={24} color={cores.destaque} />
           <Text style={styles.infoText}>{t.alterarFotoPerfil}</Text>
-        </View>
-        <View style={styles.infoItem}>
-          <Icon name="calendar-today" size={24} color={cores.destaque} />
+          <Icon name="chevron-right" size={24} color={cores.textoSecundario} style={styles.chevronIcon} />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.infoItem} onPress={() => Alert.alert('Alterar Senha', 'Função em desenvolvimento')}>
+          <Icon name="lock-outline" size={24} color={cores.destaque} />
           <Text style={styles.infoText}>{t.alterarSenha}</Text>
-        </View>
+          <Icon name="chevron-right" size={24} color={cores.textoSecundario} style={styles.chevronIcon} />
+        </TouchableOpacity>
+
         <TouchableOpacity style={styles.buttonEditar}>
           <Text style={styles.buttonEditarText}>{t.editarPerfil}</Text>
         </TouchableOpacity>
+
         <TouchableOpacity style={styles.buttonExcluir}>
           <Text style={styles.buttonEditarText}>{t.excluirPerfil}</Text>
         </TouchableOpacity>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 
@@ -598,11 +610,20 @@ const criarStyles = (cores) =>
       alignItems: 'center',
       marginBottom: 15,
     },
+    profileInfo: {
+      flex: 1,
+      marginLeft: 10,
+    },
     avatar: {
       width: 60,
       height: 60,
       borderRadius: 30,
       marginRight: 10,
+    },
+    avatarGrande: {
+      width: 70,
+      height: 70,
+      borderRadius: 35,
     },
     name: {
       color: cores.textoPrincipal,
@@ -666,12 +687,6 @@ const criarStyles = (cores) =>
       flex: 1,
       padding: 15,
     },
-    avatarGrande: {
-      width: 50,
-      height: 50,
-      borderRadius: 50,
-      marginBottom: 10,
-    },
     infoItem: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -684,6 +699,10 @@ const criarStyles = (cores) =>
       color: cores.textoPrincipal,
       fontSize: 15,
       marginLeft: 10,
+      flex: 1,
+    },
+    chevronIcon: {
+      marginLeft: 'auto',
     },
     buttonEditar: {
       backgroundColor: cores.destaque,

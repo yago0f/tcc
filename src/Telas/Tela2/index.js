@@ -19,7 +19,7 @@ export default function Perfil() {
       {/* Card Perfil */}
       <View style={styles.profileCard}>
         <Image
-          source={require('../../../assets/louisss.jpeg')}
+          source={require('../../../assets/icone.png')}
           style={styles.avatar}
         />
 
